@@ -1,0 +1,193 @@
+export type ProjectCategory =
+  | "Full-Stack Web"
+  | "Mobile"
+  | "Backend & APIs"
+  | "E-Commerce";
+
+export interface Project {
+  id: string;
+  repoName: string;
+  title: string;
+  url: string;
+  category: ProjectCategory;
+  featured: boolean;
+  description: string;
+  highlights: string[];
+  tech: string[];
+}
+
+export const PROFILE = {
+  name: "Ken",
+  monogram: "K",
+  handle: "ken-paps",
+  role: "Full-Stack Engineer, Mobile & Backend Developer",
+  location: "Nairobi, Kenya (Open to Remote & Hybrid)",
+  availability: "Open to Software Engineering Roles",
+  bio: "I build production-style web platforms, cross-platform mobile apps, and tested REST APIs—combining clean UI architecture, role-based access control, and relational data modeling with Prisma and MySQL.",
+  email: "knbirru@gmail.com",
+  linkedin: "https://www.linkedin.com/in/ken-birru",
+  github: "https://github.com/ken-paps",
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "property-management-portal",
+    repoName: "property-management-portal",
+    title: "Property Management Portal",
+    url: "https://github.com/ken-paps/property-management-portal",
+    category: "Full-Stack Web",
+    featured: true,
+    description:
+      "Full-stack Real Estate & Property Management Portal built with Next.js (App Router), TypeScript, Tailwind CSS (Light/Dark Mode), Prisma ORM, and MySQL—featuring public property listings and role-based workflows.",
+    highlights: [
+      "Public property discovery and listing views",
+      "Role-based access workflows with Prisma ORM and MySQL",
+      "Responsive Tailwind CSS interface with Light/Dark mode",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL"],
+  },
+  {
+    id: "ride-delivery-tracker",
+    repoName: "ride-delivery-tracker",
+    title: "Ride & Delivery Driver Tracker",
+    url: "https://github.com/ken-paps/ride-delivery-tracker",
+    category: "Mobile",
+    featured: true,
+    description:
+      "Full-stack On-Demand Ride & Delivery / Driver Tracker with fare estimation, built with Express, TypeScript, Prisma, MySQL, and React Native (Expo Go).",
+    highlights: [
+      "Real-time driver and delivery tracking with fare estimation",
+      "Cross-platform mobile client built with React Native (Expo Go)",
+      "Typed Express + Prisma + MySQL backend API",
+    ],
+    tech: ["React Native", "Expo", "Express", "TypeScript", "Prisma", "MySQL"],
+  },
+  {
+    id: "job-board",
+    repoName: "job-board",
+    title: "Job Board & Applicant Tracking System",
+    url: "https://github.com/ken-paps/job-board",
+    category: "Full-Stack Web",
+    featured: true,
+    description:
+      "Full-stack Job Board & Applicant Tracking System (ATS) built with Next.js App Router, TypeScript, Tailwind CSS (Light/Dark mode), Prisma ORM, and MySQL. Includes JWT cookie auth and role-based dashboards.",
+    highlights: [
+      "JWT cookie authentication and role-based ATS dashboards",
+      "End-to-end Next.js App Router + TypeScript architecture",
+      "Relational schema modeling with Prisma ORM and MySQL",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL", "JWT"],
+  },
+  {
+    id: "food-delivery-app",
+    repoName: "food-delivery-app",
+    title: "Mobile Food Delivery App",
+    url: "https://github.com/ken-paps/food-delivery-app",
+    category: "Mobile",
+    featured: true,
+    description:
+      "A full-stack, mobile food delivery application built with React Native (Expo) and Express/Prisma/MySQL. Features JWT auth, global cart state, live order tracking, push notifications, and dark mode.",
+    highlights: [
+      "Global cart state, live order tracking, and push notifications",
+      "JWT authentication with Express, Prisma, and MySQL",
+      "Dark mode support in React Native (Expo)",
+    ],
+    tech: ["React Native", "Expo", "Express", "Prisma", "MySQL", "JWT"],
+  },
+  {
+    id: "express-bookmark-api",
+    repoName: "express-bookmark-api",
+    title: "Express Bookmark REST API",
+    url: "https://github.com/ken-paps/express-bookmark-api",
+    category: "Backend & APIs",
+    featured: true,
+    description:
+      "A production-style REST API for managing bookmarks. Features JWT auth with refresh tokens, role-based access control, full CRUD with pagination/search/tag filtering, and 44 automated tests.",
+    highlights: [
+      "44 automated tests covering auth, RBAC, and CRUD endpoints",
+      "JWT access + refresh token rotation and role-based access control",
+      "Pagination, search, and tag filtering",
+    ],
+    tech: ["Express", "JWT", "RBAC", "REST API", "Tests"],
+  },
+  {
+    id: "school-management",
+    repoName: "school-management",
+    title: "School Management System",
+    url: "https://github.com/ken-paps/school-management",
+    category: "Full-Stack Web",
+    featured: false,
+    description:
+      "Full-stack school management system — Laravel 12 API + React 18 + Tailwind v4. Role-based (admin/teacher/student), grades, attendance, notices, and more.",
+    highlights: [
+      "Admin, teacher, and student role-based portals",
+      "Grades, attendance, and school notices management",
+      "Laravel 12 backend paired with React 18 and Tailwind v4",
+    ],
+    tech: ["Laravel", "React", "Tailwind CSS", "PHP"],
+  },
+  {
+    id: "helpdesk-ticketing-system",
+    repoName: "helpdesk-ticketing-system",
+    title: "Helpdesk Ticketing System",
+    url: "https://github.com/ken-paps/helpdesk-ticketing-system",
+    category: "Full-Stack Web",
+    featured: false,
+    description:
+      "A robust full-stack helpdesk platform for managing support tickets. Features role-based access control (Admin/Agent/User), ticket status tracking, and real-time messaging.",
+    highlights: [
+      "Multi-role RBAC for Admins, Agents, and Users",
+      "Ticket lifecycle status tracking and real-time messaging",
+    ],
+    tech: ["RBAC", "Real-Time", "Full-Stack"],
+  },
+  {
+    id: "Multivendor-app",
+    repoName: "Multivendor-app",
+    title: "Multi-Vendor E-Commerce Platform",
+    url: "https://github.com/ken-paps/Multivendor-app",
+    category: "E-Commerce",
+    featured: false,
+    description:
+      "A multi-vendor e-commerce platform built with React.js and PHP. Allows multiple sellers to manage their own stores, inventory, and orders, while providing a unified shopping experience for customers.",
+    highlights: [
+      "Seller dashboards for store, inventory, and order management",
+      "Unified customer storefront built with React.js and PHP",
+    ],
+    tech: ["React", "PHP", "E-Commerce"],
+  },
+  {
+    id: "Ecommerce-app-vue",
+    repoName: "Ecommerce-app-vue",
+    title: "Vue.js E-Commerce Storefront",
+    url: "https://github.com/ken-paps/Ecommerce-app-vue",
+    category: "E-Commerce",
+    featured: false,
+    description:
+      "A modern, responsive e-commerce storefront built with Vue.js. Features dynamic product filtering, a persistent shopping cart, and a seamless checkout UI.",
+    highlights: [
+      "Dynamic product filtering and persistent cart state",
+      "Responsive Vue.js storefront and checkout flow",
+    ],
+    tech: ["Vue.js", "E-Commerce"],
+  },
+];
+
+export const TECH_GROUPS = [
+  {
+    title: "Frontend & Web",
+    items: ["Next.js (App Router)", "React 18", "Vue.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    title: "Mobile",
+    items: ["React Native", "Expo / Expo Go", "Push Notifications", "Live Tracking"],
+  },
+  {
+    title: "Backend & Data",
+    items: ["Express.js", "Laravel 12 API", "PHP", "Prisma ORM", "MySQL"],
+  },
+  {
+    title: "Auth & Quality",
+    items: ["JWT & Refresh Tokens", "RBAC", "REST APIs", "Automated Testing"],
+  },
+];
