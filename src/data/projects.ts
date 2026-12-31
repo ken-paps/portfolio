@@ -82,6 +82,17 @@ export const PROJECTS: Project[] = [
     tech: ['Express', 'JWT', 'RBAC', 'REST API', 'Tests'],
   },
   {
+    id: 'online-store',
+    repoName: 'online-store',
+    title: 'Nairobi Threads — Online Clothing Store',
+    url: 'https://github.com/ken-paps/online-store',
+    category: 'Mobile',
+    featured: false,
+    description: 'Full-stack mobile online clothing store built with Laravel 12, Sanctum, and MySQL (/backend) paired with React Native (Expo Router) and TypeScript (/mobile). Features catalog filtering, wishlist, cart, and simulated M-Pesa checkout.',
+    highlights: ['Editorial mobile storefront built with React Native (Expo Go) and Expo Router', 'Laravel 12 REST API with Sanctum auth, cart/wishlist sync, and transactional stock deduction', 'Product search, category filtering, size/color selection, and simulated M-Pesa checkout'],
+    tech: ['React Native', 'Expo', 'TypeScript', 'Laravel', 'MySQL', 'Sanctum'],
+  },
+  {
     id: 'workout-log-api',
     repoName: 'workout-log-api',
     title: 'Workout & Fitness Log API',
