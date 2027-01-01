@@ -82,6 +82,17 @@ export const PROJECTS: Project[] = [
     tech: ['Express', 'JWT', 'RBAC', 'REST API', 'Tests'],
   },
   {
+    id: 'slotflow',
+    repoName: 'slotflow',
+    title: 'SlotFlow — Appointment Booking Platform',
+    url: 'https://github.com/ken-paps/slotflow',
+    category: 'Full-Stack Web',
+    featured: false,
+    description: 'Full-stack appointment booking and scheduling platform built with a Go (Gin + GORM) & MySQL REST API (/backend) and React (Vite) + TypeScript + Tailwind CSS (/frontend). Features conflict-free time-slot generation, weekly availability rules, and a provider dashboard.',
+    highlights: ['Go + Gin + GORM backend with transactional double-booking prevention and unit tests', 'Public 3-step booking flow (/book/:slug) calculating open slots from working hours', 'JWT-protected provider dashboard with KPI stats, bookings table, services CRUD, and weekly schedule editor'],
+    tech: ['Go', 'React', 'TypeScript', 'Tailwind CSS', 'MySQL', 'JWT'],
+  },
+  {
     id: 'online-store',
     repoName: 'online-store',
     title: 'Nairobi Threads — Online Clothing Store',
