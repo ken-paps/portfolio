@@ -8,11 +8,14 @@ const CATEGORIES: ('All' | ProjectCategory)[] = ['All', 'Full-Stack Web', 'Mobil
 
 const FILTER_TECHS = ['TypeScript', 'Next.js', 'React', 'Vue.js', 'React Native', 'Go', 'Express', 'Laravel', 'PHP', 'Prisma', 'MySQL', 'Tailwind CSS', 'JWT']
 
+const PROJECTS_PER_PAGE = 6
+
 export default function PortfolioClient() {
   const [dark, setDark] = useState(true)
   const [category, setCategory] = useState<'All' | ProjectCategory>('All')
   const [techFilter, setTechFilter] = useState<string | null>(null)
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null)
 
@@ -47,6 +50,21 @@ export default function PortfolioClient() {
       return true
     })
   }, [category, techFilter, search])
+
+  useEffect(() => {
+    setPage(1)
+  }, [category, techFilter, search])
+
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE))
+  const paginatedProjects = useMemo(() => {
+    const start = (page - 1) * PROJECTS_PER_PAGE
+    return filteredProjects.slice(start, start + PROJECTS_PER_PAGE)
+  }, [filteredProjects, page])
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage)
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   const handleCopy = (text: string, label: string) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -244,11 +262,31 @@ export default function PortfolioClient() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {paginatedProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />
+                ))}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-2 pt-4">
+                  <button type="button" onClick={() => goToPage(page - 1)} disabled={page === 1} className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Previous
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                    <button key={num} type="button" onClick={() => goToPage(num)} className={`w-9 h-9 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ${page === num ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                      {num}
+                    </button>
+                  ))}
+
+                  <button type="button" onClick={() => goToPage(page + 1)} disabled={page === totalPages} className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Next
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
 
