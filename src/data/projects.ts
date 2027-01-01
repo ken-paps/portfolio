@@ -93,6 +93,17 @@ export const PROJECTS: Project[] = [
     tech: ['Go', 'React', 'TypeScript', 'Tailwind CSS', 'MySQL', 'JWT'],
   },
   {
+    id: 'drive-ke',
+    repoName: 'drive-ke',
+    title: 'DriveKE — Car Marketplace & Dealership',
+    url: 'https://github.com/ken-paps/drive-ke',
+    category: 'Full-Stack Web',
+    featured: false,
+    description: 'Full-stack car marketplace and dealership web app built with Python (FastAPI + SQLAlchemy) & MySQL (/backend) and React (Vite) + TypeScript + Tailwind CSS (/frontend). Features multi-filter search, saved favorites, test-drive inquiries, and a seller dashboard.',
+    highlights: ['FastAPI + SQLAlchemy REST API with MySQL, JWT auth, auto-generated /docs, and pytest tests', 'Multi-filter vehicle search (make, body type, fuel, transmission, year, price) with pagination', 'Buyer favorites, test-drive inquiry form, and protected seller dashboard with inventory CRUD'],
+    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS', 'MySQL'],
+  },
+  {
     id: 'online-store',
     repoName: 'online-store',
     title: 'Nairobi Threads — Online Clothing Store',
@@ -176,5 +187,9 @@ export const TECH_GROUPS = [
   {
     title: 'Auth & Quality',
     items: ['JWT & Refresh Tokens', 'RBAC', 'REST APIs', 'Automated Testing'],
+  },
+  {
+    title: 'Backend & Data',
+    items: ['Python (FastAPI)', 'Go (Gin & GORM)', 'Express.js', 'Laravel 12 API', 'PHP', 'Prisma ORM', 'MySQL'],
   },
 ]

@@ -7,7 +7,7 @@ import ProjectCard from './ProjectCard'
 
 const CATEGORIES: ('All' | ProjectCategory)[] = ['All', 'Full-Stack Web', 'Mobile', 'Backend & APIs', 'E-Commerce']
 
-const FILTER_TECHS = ['TypeScript', 'Next.js', 'React', 'Vue.js', 'React Native', 'Go', 'Express', 'Laravel', 'PHP', 'Prisma', 'MySQL', 'Tailwind CSS', 'JWT']
+const FILTER_TECHS = ['TypeScript', 'Next.js', 'React', 'Vue.js', 'React Native', 'Python', 'Go', 'Express', 'Laravel', 'PHP', 'Prisma', 'MySQL', 'Tailwind CSS', 'JWT']
 
 const PROJECTS_PER_PAGE = 6
 
