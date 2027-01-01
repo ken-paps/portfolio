@@ -171,7 +171,7 @@ export const TECH_GROUPS = [
   },
   {
     title: 'Backend & Data',
-    items: ['Express.js', 'Laravel 12 API', 'PHP', 'Prisma ORM', 'MySQL'],
+    items: ['Go (Gin & GORM)', 'Express.js', 'Laravel 12 API', 'PHP', 'Prisma ORM', 'MySQL'],
   },
   {
     title: 'Auth & Quality',
